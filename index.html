@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>200 Python OOP Questions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            animation: fadeInDown 1s ease;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2em;
+            animation: fadeInUp 1s ease;
+        }
+
+        .filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 30px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .filter-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .filter-btn.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border-color: transparent;
+        }
+
+        .category {
+            margin-bottom: 40px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .category-header {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 20px 30px;
+            border-radius: 15px 15px 0 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-header:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .category-title {
+            color: white;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .category-count {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 8px 20px;
+            border-radius: 20px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .questions-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 0 0 15px 15px;
+            padding: 30px;
+            display: none;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .questions-container.active {
+            display: block;
+            animation: slideDown 0.4s ease;
+        }
+
+        .question-card {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .question-card:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-left-width: 8px;
+        }
+
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 15px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .question-text {
+            display: inline;
+            color: #333;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .search-container {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 20px 60px 20px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #667eea;
+            font-size: 1.5em;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                max-height: 0;
+            }
+            to {
+                opacity: 1;
+                max-height: 5000px;
+            }
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #f093fb 0%, #f5576c 100%);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+            }
+            
+            .category-title {
+                font-size: 1.3em;
+            }
+            
+            .filter-btn {
+                padding: 10px 20px;
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐍 200 Python OOP Questions</h1>
+            <p class="subtitle">Master Object-Oriented Programming Concepts</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </header>
+
+        <div class="search-container">
+            <input type="text" class="search-input" id="searchInput" placeholder="Search questions...">
+            <span class="search-icon">🔍</span>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All Questions</button>
+            <button class="filter-btn" data-filter="basic">Basic</button>
+            <button class="filter-btn" data-filter="encapsulation">Encapsulation</button>
+            <button class="filter-btn" data-filter="inheritance">Inheritance</button>
+            <button class="filter-btn" data-filter="polymorphism">Polymorphism</button>
+            <button class="filter-btn" data-filter="abstraction">Abstraction</button>
+            <button class="filter-btn" data-filter="advanced">Advanced</button>
+        </div>
+
+        <div id="categoriesContainer"></div>
+    </div>
+
+    <script>
+        const questions = {
+            basic: [
+                "What is Object-Oriented Programming (OOP)?",
+                "What are the four main principles of OOP?",
+                "What is a class in Python?",
+                "What is an object in Python?",
+                "How do you create a class in Python?",
+                "How do you create an object from a class?",
+                "What is the __init__ method?",
+                "What is self in Python?",
+                "What is the difference between a class and an object?",
+                "What are instance variables?",
+                "What are class variables?",
+                "How do you define a method in a class?",
+                "What is the difference between instance methods and class methods?",
+                "What is a constructor in Python?",
+                "Can a class have multiple constructors in Python?",
+                "What is the __str__ method used for?",
+                "What is the __repr__ method?",
+                "What is the difference between __str__ and __repr__?",
+                "How do you access instance variables?",
+                "How do you access class variables?",
+                "What is the difference between instance variables and class variables?",
+                "Can you modify class variables through an instance?",
+                "What happens when you assign a value to a class variable through an instance?",
+                "What is a namespace in Python?",
+                "What is the purpose of the pass statement in a class?",
+                "Can you create an empty class in Python?",
+                "What is attribute lookup order in Python?",
+                "How do you delete an object in Python?",
+                "What is the del keyword used for?",
+                "What is garbage collection in Python?",
+                "How does Python manage memory for objects?",
+                "What is reference counting?",
+                "What are magic methods (dunder methods)?",
+                "Name at least 10 magic methods in Python.",
+                "What is the __new__ method?",
+                "What is the difference between __new__ and __init__?",
+                "What is the __call__ method?",
+                "How do you make an object callable?",
+                "What is the __del__ method (destructor)?",
+                "When is the __del__ method called?"
+            ],
+            encapsulation: [
+                "What is encapsulation?",
+                "How do you implement encapsulation in Python?",
+                "What are access modifiers in Python?",
+                "What is the naming convention for private attributes?",
+                "What is the naming convention for protected attributes?",
+                "What is name mangling in Python?",
+                "How does name mangling work?",
+                "Can you access private attributes from outside the class?",
+                "What is the purpose of getter methods?",
+                "What is the purpose of setter methods?",
+                "What are properties in Python?",
+                "How do you create a property using the @property decorator?",
+                "How do you create a setter for a property?",
+                "How do you create a deleter for a property?",
+                "What is the property() function?",
+                "What are the advantages of using properties?",
+                "Can you have read-only properties?",
+                "How do you create a read-only property?",
+                "What is data hiding?",
+                "Why is encapsulation important?",
+                "What is the difference between private and protected attributes?",
+                "Can subclasses access private attributes of the parent class?",
+                "Can subclasses access protected attributes of the parent class?",
+                "How do you document class attributes?",
+                "What are class docstrings?",
+                "How do you access a class's docstring?",
+                "What is the __dict__ attribute?",
+                "How do you view all attributes of an object?",
+                "What is the dir() function used for?",
+                "What is the difference between __dict__ and dir()?"
+            ],
+            inheritance: [
+                "What is inheritance?",
+                "Why is inheritance useful?",
+                "How do you implement inheritance in Python?",
+                "What is a parent class (superclass/base class)?",
+                "What is a child class (subclass/derived class)?",
+                "What is single inheritance?",
+                "What is multiple inheritance?",
+                "What is multilevel inheritance?",
+                "What is hierarchical inheritance?",
+                "What is hybrid inheritance?",
+                "How do you call a parent class method from a child class?",
+                "What is the super() function?",
+                "How does super() work with multiple inheritance?",
+                "What is the Method Resolution Order (MRO)?",
+                "How do you check the MRO of a class?",
+                "What is the __mro__ attribute?",
+                "What algorithm does Python use for MRO?",
+                "What is the C3 linearization algorithm?",
+                "Can you override methods in Python?",
+                "What is method overriding?",
+                "What is the difference between method overriding and method overloading?",
+                "Does Python support method overloading?",
+                "How can you achieve method overloading in Python?",
+                "What is the isinstance() function?",
+                "What is the issubclass() function?",
+                "What is the difference between isinstance() and issubclass()?",
+                "Can you prevent a class from being inherited?",
+                "What is the object class in Python?",
+                "Do all classes inherit from object?",
+                "What is the diamond problem in multiple inheritance?",
+                "How does Python solve the diamond problem?",
+                "Can you inherit from multiple classes in Python?",
+                "What are the risks of multiple inheritance?",
+                "What is a mixin class?",
+                "When should you use mixins?",
+                "Can you override class variables?",
+                "Can you override the __init__ method?",
+                "What happens if you don't call super().__init__()?",
+                "Can you access overridden methods?",
+                "What is cooperative multiple inheritance?"
+            ],
+            polymorphism: [
+                "What is polymorphism?",
+                "What are the types of polymorphism in Python?",
+                "What is compile-time polymorphism?",
+                "What is runtime polymorphism?",
+                "What is duck typing in Python?",
+                "Explain the phrase 'If it walks like a duck and quacks like a duck, it's a duck.'",
+                "How does duck typing relate to polymorphism?",
+                "What is operator overloading?",
+                "How do you overload the + operator?",
+                "What magic method is used for the + operator?",
+                "What magic method is used for the - operator?",
+                "What magic method is used for the * operator?",
+                "What magic method is used for the / operator?",
+                "What magic method is used for the == operator?",
+                "What magic method is used for the < operator?",
+                "What magic method is used for the > operator?",
+                "Can you overload the [] operator?",
+                "What magic methods are used for indexing ([]) ?",
+                "What is the __len__ method used for?",
+                "What is the __contains__ method used for?",
+                "How do you make an object iterable?",
+                "What is the __iter__ method?",
+                "What is the __next__ method?",
+                "What is method polymorphism?",
+                "How does polymorphism improve code flexibility?",
+                "Can you have the same method name in different classes?",
+                "What is the Liskov Substitution Principle?",
+                "How does Python achieve polymorphism without interfaces?",
+                "What is ad-hoc polymorphism?",
+                "What is parametric polymorphism?"
+            ],
+            abstraction: [
+                "What is abstraction?",
+                "What is an abstract class?",
+                "What is an abstract method?",
+                "How do you create an abstract class in Python?",
+                "What module provides abstract base classes?",
+                "What is the ABC class?",
+                "What is the @abstractmethod decorator?",
+                "Can you instantiate an abstract class?",
+                "What happens if you try to instantiate an abstract class?",
+                "Can an abstract class have concrete methods?",
+                "Can an abstract class have a constructor?",
+                "What is the purpose of abstract classes?",
+                "What is an interface in Python?",
+                "Does Python have interfaces like Java?",
+                "How do you implement an interface in Python?",
+                "What is the difference between abstract classes and interfaces?",
+                "Can a class inherit from multiple abstract classes?",
+                "Must you implement all abstract methods in a subclass?",
+                "What is the @abstractproperty decorator?",
+                "How do abstract classes enforce implementation?"
+            ],
+            advanced: [
+                "What is composition in OOP?",
+                "What is the difference between inheritance and composition?",
+                "When should you use composition over inheritance?",
+                "What is aggregation?",
+                "What is the difference between composition and aggregation?",
+                "What is association in OOP?",
+                "What are static methods?",
+                "How do you create a static method in Python?",
+                "What is the @staticmethod decorator?",
+                "What is the difference between static methods and class methods?",
+                "What is the @classmethod decorator?",
+                "When should you use class methods?",
+                "Can static methods access instance variables?",
+                "Can class methods access instance variables?",
+                "What is a singleton pattern?",
+                "How do you implement a singleton in Python?",
+                "What is the factory pattern?",
+                "What is a metaclass?",
+                "How do you create a metaclass?",
+                "What is type in Python?",
+                "How can type be used to create classes dynamically?",
+                "What is the __bases__ attribute?",
+                "What is the __subclasses__() method?",
+                "What are descriptors?",
+                "What is the descriptor protocol?",
+                "What are __get__, __set__, and __delete__ methods?",
+                "How do properties use descriptors?",
+                "What is the __slots__ attribute?",
+                "Why would you use __slots__?",
+                "What are the limitations of __slots__?",
+                "What is monkey patching?",
+                "Is monkey patching recommended?",
+                "What are data classes in Python 3.7+?",
+                "What is the @dataclass decorator?",
+                "What are named tuples?",
+                "What is the difference between a class and a named tuple?",
+                "What is the difference between a data class and a regular class?",
+                "What are context managers?",
+                "How do you create a context manager using classes?",
+                "What are the __enter__ and __exit__ methods used for?"
+            ]
+        };
+
+        const categories = {
+            basic: { title: "Basic Concepts", range: "1-40", color: "#667eea" },
+            encapsulation: { title: "Encapsulation", range: "41-70", color: "#f093fb" },
+            inheritance: { title: "Inheritance", range: "71-110", color: "#4facfe" },
+            polymorphism: { title: "Polymorphism", range: "111-140", color: "#43e97b" },
+            abstraction: { title: "Abstraction", range: "141-160", color: "#fa709a" },
+            advanced: { title: "Advanced OOP", range: "161-200", color: "#30cfd0" }
+        };
+
+        let currentFilter = 'all';
+        let expandedCategories = new Set();
+
+        function renderCategories() {
+            const container = document.getElementById('categoriesContainer');
+            container.innerHTML = '';
+            
+            let questionNumber = 1;
+
+            Object.keys(categories).forEach(key => {
+                if (currentFilter !== 'all' && currentFilter !== key) return;
+
+                const category = categories[key];
+                const categoryQuestions = questions[key];
+                
+                const categoryDiv = document.createElement('div');
+                categoryDiv.className = 'category';
+                categoryDiv.dataset.category = key;
+
+                const headerDiv = document.createElement('div');
+                headerDiv.className = 'category-header';
+                headerDiv.style.background = `linear-gradient(135deg, ${category.color} 0%, ${category.color}dd 100%)`;
+                headerDiv.innerHTML = `
+                    <span class="category-title">${category.title} (${category.range})</span>
+                    <span class="category-count">${categoryQuestions.length} Questions</span>
+                `;
+
+                const questionsDiv = document.createElement('div');
+                questionsDiv.className = 'questions-container';
+                if (expandedCategories.has(key)) {
+                    questionsDiv.classList.add('active');
+                }
+
+                categoryQuestions.forEach((question, index) => {
+                    const questionCard = document.createElement('div');
+                    questionCard.className = 'question-card';
+                    questionCard.innerHTML = `
+                        <span class="question-number">${questionNumber}</span>
+                        <span class="question-text">${question}</span>
+                    `;
+                    questionsDiv.appendChild(questionCard);
+                    questionNumber++;
+                });
+
+                headerDiv.addEventListener('click', () => {
+                    if (expandedCategories.has(key)) {
+                        expandedCategories.delete(key);
+                        questionsDiv.classList.remove('active');
+                    } else {
+                        expandedCategories.add(key);
+                        questionsDiv.classList.add('active');
+                    }
+                });
+
+                categoryDiv.appendChild(headerDiv);
+                categoryDiv.appendChild(questionsDiv);
+                container.appendChild(categoryDiv);
+            });
+
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const totalQuestions = 200;
+            const visibleQuestions = document.querySelectorAll('.question-card').length;
+            const percentage = (visibleQuestions / totalQuestions) * 100;
+            document.getElementById('progressFill').style.width = percentage + '%';
+        }
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentFilter = btn.dataset.filter;
+                expandedCategories.clear();
+                renderCategories();
+            });
+        });
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            const searchTerm = e.target.value.toLowerCase();
+            document.querySelectorAll('.question-card').forEach(card => {
+                const text = card.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        renderCategories();
+    </script>
+</body>
+</html>
